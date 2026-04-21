@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>zjh个人学习页面</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#6366F1',
+                        accent: '#10B981',
+                        dark: '#1E293B',
+                        light: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            }
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 min-h-screen transition-colors duration-300">
+    <!-- 顶部导航栏 -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 bg-white dark:bg-gray-800 shadow-md z-40 transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-6">
+                    <a href="#" onclick="showPage('home')" class="flex items-center text-primary dark:text-blue-400 hover:text-secondary transition-colors">
+                        <i class="fa fa-home mr-1"></i>
+                        <span class="font-medium">首页</span>
+                    </a>
+                    <a href="#" onclick="showPage('overview')" class="flex items-center text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-blue-400 transition-colors">
+                        <i class="fa fa-chart-bar mr-1"></i>
+                        <span class="font-medium">学习总览</span>
+                    </a>
+                    <a href="#" onclick="showPage('profile')" class="flex items-center text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-blue-400 transition-colors">
+                        <i class="fa fa-user mr-1"></i>
+                        <span class="font-medium">个人信息</span>
+                    </a>
+                    <a href="#" onclick="showPage('courses')" class="flex items-center text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-blue-400 transition-colors">
+                        <i class="fa fa-book mr-1"></i>
+                        <span class="font-medium">课程列表</span>
+                    </a>
+                </div>
+                <button id="darkModeToggle" class="p-2 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors">
+                    <i class="fa fa-moon dark:hidden"></i>
+                    <i class="fa fa-sun hidden dark:block"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="h-16"></div>
+
+    <!-- 首页区域 -->
+    <section id="page-home" class="page-section">
+        <div class="bg-gradient-to-r from-primary to-secondary text-white py-20">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="text-4xl font-bold text-shadow mb-4">欢迎来到zjh个人学习页面</h1>
+                <p class="text-lg opacity-90 mb-6">广东科学技术职业学院 - 商学院</p>
+                <div class="flex justify-center space-x-4">
+                    <div class="bg-white/20 rounded-full px-6 py-2 backdrop-blur-sm">
+                        <span class="text-sm font-medium">2024级</span>
+                    </div>
+                    <div class="bg-white/20 rounded-full px-6 py-2 backdrop-blur-sm">
+                        <span class="text-sm font-medium">2027年毕业</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div onclick="showPage('courses')" class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 text-center cursor-pointer card-hover transition-colors duration-300">
+                    <div class="text-5xl mb-4 text-primary"><i class="fa fa-book"></i></div>
+                    <h3 class="text-xl font-bold text-dark dark:text-white mb-2">课程学习</h3>
+                    <p class="text-gray-600 dark:text-gray-400">开始学习6门专业课程</p>
+                </div>
+                <div onclick="showPage('overview')" class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 text-center cursor-pointer card-hover transition-colors duration-300">
+                    <div class="text-5xl mb-4 text-green-500"><i class="fa fa-trophy"></i></div>
+                    <h3 class="text-xl font-bold text-dark dark:text-white mb-2">学习进度</h3>
+                    <p class="text-gray-600 dark:text-gray-400">查看各课程学习情况</p>
+                </div>
+                <div onclick="showPage('profile')" class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 text-center cursor-pointer card-hover transition-colors duration-300">
+                    <div class="text-5xl mb-4 text-secondary"><i class="fa fa-user"></i></div>
+                    <h3 class="text-xl font-bold text-dark dark:text-white mb-2">个人信息</h3>
+                    <p class="text-gray-600 dark:text-gray-400">查看学习者详细信息</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 学习总览区域 -->
+    <section id="page-overview" class="page-section hidden">
+        <div class="container mx-auto px-4 py-8">
+            <h2 class="text-2xl font-bold text-dark dark:text-white mb-6 flex items-center">
+                <i class="fa fa-chart-bar mr-2 text-primary"></i> 学习总览
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 text-center transition-colors duration-300">
+                    <div class="text-4xl font-bold text-primary mb-2" id="totalCourses">6</div>
+                    <div class="text-gray-600 dark:text-gray-400"><i class="fa fa-book mr-1"></i> 总课程数</div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 text-center transition-colors duration-300">
+                    <div class="text-4xl font-bold text-green-500 mb-2" id="completedCount">0</div>
+                    <div class="text-gray-600 dark:text-gray-400"><i class="fa fa-check-circle mr-1"></i> 已完成</div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 text-center transition-colors duration-300">
+                    <div class="text-4xl font-bold text-yellow-500 mb-2" id="inProgressCount">0</div>
+                    <div class="text-gray-600 dark:text-gray-400"><i class="fa fa-spinner mr-1"></i> 待学习</div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 text-center transition-colors duration-300">
+                    <div class="text-4xl font-bold text-orange-500 mb-2" id="pendingExamCount">0</div>
+                    <div class="text-gray-600 dark:text-gray-400"><i class="fa fa-edit mr-1"></i> 待考试</div>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 transition-colors duration-300">
+                <h3 class="text-lg font-bold text-dark dark:text-white mb-4">各课程进度</h3>
+                <div class="space-y-4" id="courseProgressList">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 个人信息区域 -->
+    <section id="page-profile" class="page-section hidden">
+        <div class="container mx-auto px-4 py-8">
+            <h2 class="text-2xl font-bold text-dark dark:text-white mb-6 flex items-center">
+                <i class="fa fa-user mr-2 text-primary"></i> 个人信息
+            </h2>
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 transition-colors duration-300">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="w-32 h-32 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white text-5xl font-bold mb-4 md:mb-0 md:mr-8">
+                        ZJH
+                    </div>
+                    <div class="text-center md:text-left">
+                        <h3 class="text-2xl font-bold text-dark dark:text-white mb-4">张锦辉</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="flex items-center text-gray-600 dark:text-gray-400">
+                                <i class="fa fa-graduation-cap mr-2 text-primary"></i>
+                                <span>广东科学技术职业学院</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 dark:text-gray-400">
+                                <i class="fa fa-building mr-2 text-primary"></i>
+                                <span>商学院</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 dark:text-gray-400">
+                                <i class="fa fa-calendar mr-2 text-primary"></i>
+                                <span>2024年入校 - 2027年毕业</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 dark:text-gray-400">
+                                <i class="fa fa-clock-o mr-2 text-primary"></i>
+                                <span>学制：3年</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 课程列表区域 -->
+    <section id="page-courses" class="page-section hidden">
+        <div class="container mx-auto px-4 py-8">
+            <h2 class="text-2xl font-bold text-dark dark:text-white mb-6 flex items-center">
+                <i class="fa fa-book mr-2 text-primary"></i> 课程列表
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="courseListContainer">
+            </div>
+        </div>
+    </section>
+
+    <!-- 课程详情页面 -->
+    <section id="page-course-detail" class="page-section hidden">
+        <div class="container mx-auto px-4 py-8">
+            <button onclick="showPage('courses')" class="mb-6 flex items-center text-primary dark:text-blue-400 hover:text-secondary transition-colors">
+                <i class="fa fa-arrow-left mr-2"></i> 返回课程列表
+            </button>
+            <div id="courseDetailContent">
+            </div>
+        </div>
+    </section>
+
+    <!-- 考试弹窗 -->
+    <div id="examModal" class="fixed inset-0 bg-black/50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl max-w-3xl w-full max-h-[90vh] overflow-hidden transition-colors duration-300">
+            <div class="bg-gradient-to-r from-primary to-secondary text-white p-4 flex justify-between items-center">
+                <h3 id="examTitle" class="text-xl font-bold"><i class="fa fa-edit mr-2"></i>课程考试</h3>
+                <button onclick="closeExam()" class="text-white hover:text-gray-200">
+                    <i class="fa fa-times text-xl"></i>
+                </button>
+            </div>
+            <div id="examContent" class="p-6 overflow-y-auto max-h-[calc(90vh-140px)]">
+            </div>
+            <div id="examFooter" class="p-4 border-t dark:border-gray-700 flex justify-end space-x-4">
+                <button onclick="closeExam()" class="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700">取消</button>
+                <button onclick="submitExam()" class="bg-gradient-to-r from-primary to-secondary text-white px-6 py-2 rounded-lg hover:opacity-90">提交试卷</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark dark:bg-gray-800 text-white py-6 transition-colors duration-300">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-2">zjh个人学习页面</p>
+            <p class="text-sm opacity-70 mb-4">广东科学技术职业学院商学院 | 2024-2027</p>
+            <div class="flex justify-center items-center space-x-6 text-sm">
+                <div class="flex items-center">
+                    <i class="fa fa-envelope mr-2 text-primary"></i>
+                    <span>邮箱：zjh@example.com</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fa fa-phone mr-2 text-primary"></i>
+                    <span>电话：138-0000-0000</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const courseData = {
+            python: {
+                name: "Python基础",
+                tag: "核心课程",
+                tagClass: "bg-primary/10 text-primary",
+                goal: ["掌握Python语言的基本语法和编程思想", "能够编写简单的Python程序解决实际问题", "理解面向对象编程的基本概念", "熟悉Python常用库的使用方法"],
+                intro: "本课程介绍Python语言的基础知识，包括变量、数据类型、控制结构、函数、模块等内容。通过理论学习和实践练习，培养学生的编程思维和解决问题的能力，为后续的数据分析和处理课程打下基础。",
+                outline: ["Python语言简介与环境搭建", "基本数据类型与运算符", "控制结构（条件语句、循环语句）", "函数定义与调用", "列表、元组、字典等数据结构", "文件操作", "面向对象编程基础", "常用标准库介绍"],
+                methods: ["理论与实践相结合，每学完一个知识点就动手编写代码", "多刷LeetCode简单题培养编程思维", "建立错题本，记录常见的编程错误和解决方案", "尝试用Python解决日常生活中的小问题"],
+                resources: [
+                    { text: "Python官方文档", url: "https://docs.python.org/3/" },
+                    { text: "《Python编程：从入门到实践》- Eric Matthes", url: null },
+                    { text: "菜鸟教程Python", url: "https://www.runoob.com/python3/python3-tutorial.html" },
+                    { text: "B站小甲鱼Python零基础入门教程", url: null }
+                ]
+            },
+            datacollect: {
+                name: "数据采集与处理",
+                tag: "专业课程",
+                tagClass: "bg-primary/10 text-primary",
+                goal: ["掌握网络数据采集的基本方法和工具", "能够使用Python库进行数据抓取和解析", "学会数据清洗、转换和预处理的技巧", "了解数据采集的 ethical 问题和法律规范"],
+                intro: "本课程介绍数据采集的基本原理和方法，包括网络爬虫、API接口调用、数据提取等技术。同时学习数据处理的基本步骤，如数据清洗、转换、整合等，为后续的数据分析课程做准备。",
+                outline: ["数据采集概述", "网络爬虫基础（Requests、BeautifulSoup）", "动态页面数据采集（Selenium）", "API接口数据获取", "数据清洗与预处理", "数据存储（CSV、Excel、数据库）", "数据采集实战项目"],
+                methods: ["学习前先了解robots协议和爬虫伦理", "多练习不同类型网站的爬取方法", "注重数据清洗代码的复用性", "参考GitHub上的优秀爬虫项目"],
+                resources: [
+                    { text: "Requests文档", url: "https://docs.python-requests.org/" },
+                    { text: "BeautifulSoup文档", url: "https://www.crummy.com/software/BeautifulSoup/" },
+                    { text: "《Python网络数据采集》- Ryan Mitchell", url: null },
+                    { text: "Scrapy官方文档", url: "https://scrapy.org/" }
+                ]
+            },
+            dataanalysis: {
+                name: "数据分析技术",
+                tag: "专业课程",
+                tagClass: "bg-primary/10 text-primary",
+                goal: ["掌握数据分析的基本方法和流程", "能够使用Python数据分析库进行数据处理和分析", "学会数据可视化的基本技巧", "能够撰写数据分析报告"],
+                intro: "本课程介绍数据分析的基本概念和方法，包括描述性统计、推断统计、数据可视化等内容。通过学习Pandas、NumPy、Matplotlib等Python库，掌握数据处理、分析和可视化的技能，培养学生的数据分析能力。",
+                outline: ["数据分析概述", "NumPy库基础", "Pandas库数据处理", "数据可视化（Matplotlib、Seaborn）", "描述性统计分析", "假设检验", "相关性分析", "数据分析实战项目"],
+                methods: ["从简单数据集入手，逐步增加复杂度", "多练习Pandas的DataFrame操作", "学会用数据可视化发现数据规律", "阅读Kaggle上的数据分析案例"],
+                resources: [
+                    { text: "Pandas官方文档", url: "https://pandas.pydata.org/" },
+                    { text: "Matplotlib画廊", url: "https://matplotlib.org/stable/gallery/index.html" },
+                    { text: "《利用Python进行数据分析》- Wes McKinney", url: null },
+                    { text: "Kaggle数据集和Kernel学习", url: null }
+                ]
+            },
+            database: {
+                name: "数据库技术与应用",
+                tag: "专业课程",
+                tagClass: "bg-primary/10 text-primary",
+                goal: ["掌握数据库的基本概念和原理", "能够使用SQL语言进行数据库操作", "了解数据库设计的基本方法", "能够使用Python与数据库进行交互"],
+                intro: "本课程介绍数据库的基本概念、原理和应用，包括关系型数据库、SQL语言、数据库设计等内容。通过理论学习和实践操作，培养学生的数据库应用能力，为后续的数据分析和企业财务分析课程打下基础。",
+                outline: ["数据库概述", "SQL基础（SELECT、INSERT、UPDATE、DELETE）", "SQL高级查询（JOIN、子查询、聚合函数）", "数据库设计（ER图、范式）", "Python与数据库交互（SQLite、MySQL）", "数据库管理与维护", "数据库实战项目"],
+                methods: ["多练习SQL查询，从简单SELECT到复杂JOIN", "使用SQLZoo或LeetCode数据库题库练习", "注重理解数据库设计范式", "学习使用数据库管理工具如Navicat"],
+                resources: [
+                    { text: "SQLite教程", url: "https://www.runoob.com/sqlite/" },
+                    { text: "MySQL官方文档", url: "https://dev.mysql.com/doc/" },
+                    { text: "《SQL必知必会》- Ben Forta", url: null },
+                    { text: "SQLZoo在线练习", url: "https://www.sqlzoo.net/" }
+                ]
+            },
+            finance: {
+                name: "企业财务数据分析",
+                tag: "专业课程",
+                tagClass: "bg-primary/10 text-primary",
+                goal: ["掌握企业财务数据的分析方法", "能够使用Python进行财务数据处理和分析", "了解财务指标的计算和分析", "能够撰写财务分析报告"],
+                intro: "本课程介绍企业财务数据分析的基本方法和技巧，包括财务报表分析、财务指标计算、财务预测等内容。通过学习如何使用Python处理和分析财务数据，培养学生的财务分析能力，为未来的职业发展打下基础。",
+                outline: ["企业财务数据概述", "财务报表分析方法", "财务指标计算与分析", "Python在财务分析中的应用", "财务预测模型", "财务风险分析", "财务分析报告撰写", "财务分析实战项目"],
+                methods: ["结合企业实例理解财务报表结构", "多练习财务指标的计算和解读", "关注上市公司年报学习真实财务分析", "培养从数据中发现财务问题的能力"],
+                resources: [
+                    { text: "巨潮资讯网（上市公司年报）", url: "http://www.cninfo.com.cn/" },
+                    { text: "《财务报表分析》- 中国人民大学出版社", url: null },
+                    { text: "Wind金融终端（校园版）", url: null },
+                    { text: "B站财务分析相关课程", url: null }
+                ]
+            },
+            statistics: {
+                name: "应用统计实务",
+                tag: "专业课程",
+                tagClass: "bg-primary/10 text-primary",
+                goal: ["掌握统计学的基本概念和方法", "能够使用统计软件进行数据分析", "学会设计和实施统计调查", "能够解释统计结果并应用于实际问题"],
+                intro: "本课程介绍应用统计学的基本概念和方法，包括描述性统计、推断统计、回归分析、方差分析等内容。通过理论学习和实践操作，培养学生的统计思维和数据分析能力，为后续的专业课程和实际工作打下基础。",
+                outline: ["统计学概述", "描述性统计分析", "概率分布", "参数估计", "假设检验", "相关与回归分析", "方差分析", "统计调查设计与实施", "应用统计实战项目"],
+                methods: ["注重理解统计概念而非死记公式", "多做实际案例分析加深理解", "学会用Python的SciPy进行统计计算", "理解统计结果在实际中的应用场景"],
+                resources: [
+                    { text: "SciPy官方文档", url: "https://www.scipy.org/" },
+                    { text: "StatQuest统计学教程（B站有中文翻译）", url: null },
+                    { text: "《统计学》- 贾俊平（第七版）", url: null },
+                    { text: "Khan Academy统计学课程", url: null }
+                ]
+            }
+        };
+
+        const examData = {
+            python: {
+                title: "Python基础 - 课程考试",
+                questionPool: [
+                    { type: "single", question: "Python中以下哪个是正确的变量命名？", options: ["2name", "name-2", "name_2", "name 2"], answer: 2 },
+                    { type: "single", question: "下列哪个是Python的数据类型？", options: ["int", "String", "char", "boolean"], answer: 0 },
+                    { type: "single", question: "Python中用于输出内容的函数是？", options: ["echo()", "print()", "console.log()", "printf()"], answer: 1 },
+                    { type: "single", question: "列表[1, 2, 3, 4, 5]中，索引为2的元素是？", options: ["1", "2", "3", "4"], answer: 2 },
+                    { type: "single", question: "Python中用于定义函数的关键词是？", options: ["function", "def", "func", "define"], answer: 1 },
+                    { type: "truefalse", question: "Python是一种编译型语言。", answer: false },
+                    { type: "truefalse", question: "元组(tuple)是可以修改的数据结构。", answer: false },
+                    { type: "truefalse", question: "字典(dict)的键(key)必须是唯一的。", answer: true },
+                    { type: "single", question: "以下哪个方法可以向列表末尾添加元素？", options: ["add()", "append()", "insert()", "push()"], answer: 1 },
+                    { type: "single", question: "Python中打开文件的函数是？", options: ["open()", "file()", "read()", "load()"], answer: 0 },
+                    { type: "single", question: "Python中的列表是用什么括号表示的？", options: ["()", "[]", "{}", "<>"], answer: 1 },
+                    { type: "single", question: "以下哪个是Python的注释符号？", options: ["//", "#", "/*", "--"], answer: 1 },
+                    { type: "truefalse", question: "Python中字符串可以用单引号或双引号表示。", answer: true },
+                    { type: "single", question: "len()函数用于获取什么？", options: ["长度", "最大值", "最小值", "类型"], answer: 0 },
+                    { type: "truefalse", question: "Python支持多继承。", answer: true },
+                    { type: "single", question: "range(5)生成的序列是？", options: ["0,1,2,3,4", "1,2,3,4,5", "0,1,2,3,4,5", "1,2,3,4"], answer: 0 },
+                    { type: "single", question: "Python中用于条件判断的关键词是？", options: ["switch", "case", "elif", "when"], answer: 2 },
+                    { type: "truefalse", question: "Python中的变量必须先声明再使用。", answer: false },
+                    { type: "single", question: "以下哪个关键字用于创建类？", options: ["class", "struct", "object", "new"], answer: 0 },
+                    { type: "single", question: "del关键字用于？", options: ["删除变量", "定义函数", "导入模块", "结束循环"], answer: 0 }
+                ]
+            },
+            datacollect: {
+                title: "数据采集与处理 - 课程考试",
+                questionPool: [
+                    { type: "single", question: "用于发送HTTP请求的Python库是？", options: ["urllib", "requests", "http", "socket"], answer: 1 },
+                    { type: "single", question: "BeautifulSoup主要用于什么？", options: ["数据存储", "HTML解析", "网络请求", "数据库连接"], answer: 1 },
+                    { type: "single", question: "Selenium主要用于处理什么类型的网页？", options: ["静态网页", "动态网页", "文本网页", "图片网页"], answer: 1 },
+                    { type: "truefalse", question: "robots.txt文件用于告诉爬虫哪些页面可以抓取。", answer: true },
+                    { type: "single", question: "以下哪个是Python中用于解析HTML的库？", options: ["requests", "scrapy", "BeautifulSoup", "pandas"], answer: 2 },
+                    { type: "single", question: "Scrapy是一个用于什么目的的框架？", options: ["数据分析", "网页爬虫", "机器学习", "可视化"], answer: 1 },
+                    { type: "truefalse", question: "爬虫可以随意抓取任何网站的数据。", answer: false },
+                    { type: "single", question: "API接口数据获取通常使用什么协议？", options: ["FTP", "SMTP", "HTTP/HTTPS", "SSH"], answer: 2 },
+                    { type: "single", question: "CSV文件的中文全称是？", options: ["计算机简单值", "逗号分隔值", "代码存储值", "云服务虚拟"], answer: 1 },
+                    { type: "truefalse", question: "数据清洗是指对原始数据进行处理，移除或修正错误数据的过程。", answer: true },
+                    { type: "single", question: "XPath用于什么？", options: ["数据库查询", "XML/HTML路径查询", "网络协议", "文件压缩"], answer: 1 },
+                    { type: "truefalse", question: "JSON是一种轻量级的数据交换格式。", answer: true },
+                    { type: "single", question: "以下哪个库用于处理动态网页渲染？", options: ["Requests", "BeautifulSoup", "Selenium", "Pandas"], answer: 2 },
+                    { type: "truefalse", question: "POST请求通常比GET请求更安全。", answer: true },
+                    { type: "single", question: "Python中用于解析JSON的模块是？", options: ["json", "xml", "html", "data"], answer: 0 },
+                    { type: "single", question: "以下哪个HTTP状态码表示页面未找到？", options: ["200", "301", "404", "500"], answer: 2 },
+                    { type: "truefalse", question: "User-Agent头用于标识客户端类型。", answer: true },
+                    { type: "single", question: "Pandas主要用于什么？", options: ["网络爬虫", "数据处理", "网页渲染", "图像处理"], answer: 1 },
+                    { type: "single", question: "正则表达式中，*表示什么？", options: ["匹配0次或多次", "匹配1次", "匹配固定次数", "匹配开始"], answer: 0 },
+                    { type: "truefalse", question: "数据存储只能使用CSV格式。", answer: false }
+                ]
+            },
+            dataanalysis: {
+                title: "数据分析技术 - 课程考试",
+                questionPool: [
+                    { type: "single", question: "Pandas中用于处理表格数据的核心数据结构是？", options: ["Array", "DataFrame", "List", "Dict"], answer: 1 },
+                    { type: "single", question: "NumPy主要用于什么？", options: ["网页开发", "数值计算", "数据库", "网络爬虫"], answer: 1 },
+                    { type: "single", question: "Matplotlib主要用于什么？", options: ["数据采集", "数据可视化", "机器学习", "网络编程"], answer: 1 },
+                    { type: "truefalse", question: "描述性统计是对数据集中趋势的描述。", answer: true },
+                    { type: "single", question: "假设检验中，P值小于显著性水平时我们通常？", options: ["接受原假设", "拒绝原假设", "无法判断", "重新抽样"], answer: 1 },
+                    { type: "single", question: "相关性分析用于衡量两个变量之间的？", options: ["因果关系", "线性关系强度", "数据大小", "数据质量"], answer: 1 },
+                    { type: "truefalse", question: "Seaborn是基于Matplotlib的统计数据可视化库。", answer: true },
+                    { type: "single", question: "pandas的哪个方法用于读取CSV文件？", options: ["read_csv()", "load_csv()", "import_csv()", "open_csv()"], answer: 0 },
+                    { type: "single", question: "数据可视化中，哪种图表适合展示比例关系？", options: ["折线图", "柱状图", "饼图", "散点图"], answer: 2 },
+                    { type: "truefalse", question: "NumPy数组可以存储多维数据。", answer: true },
+                    { type: "single", question: "SciPy主要用于什么？", options: ["网页开发", "科学计算", "数据库", "操作系统"], answer: 1 },
+                    { type: "truefalse", question: "散点图适合展示两个变量之间的相关性。", answer: true },
+                    { type: "single", question: "Pandas中，用于查看数据前几行的方法是？", options: ["head()", "top()", "first()", "start()"], answer: 0 },
+                    { type: "single", question: "NumPy中创建全0数组的函数是？", options: ["zeros()", "ones()", "empty()", "full()"], answer: 0 },
+                    { type: "truefalse", question: "Matplotlib默认不支持中文字体显示。", answer: true },
+                    { type: "single", question: "描述数据离散程度的指标是？", options: ["均值", "中位数", "标准差", "众数"], answer: 2 },
+                    { type: "truefalse", question: "回归分析可以用于预测。", answer: true },
+                    { type: "single", question: "Pandas中合并两个DataFrame的方法是？", options: ["join()", "merge()", "combine()", "union()"], answer: 1 },
+                    { type: "single", question: "以下哪个不是Pandas的数据结构？", options: ["Series", "DataFrame", "Panel", "Matrix"], answer: 3 },
+                    { type: "truefalse", question: "直方图用于展示数据的分布情况。", answer: true }
+                ]
+            },
+            database: {
+                title: "数据库技术与应用 - 课程考试",
+                questionPool: [
+                    { type: "single", question: "SQL中用于查询数据的语句是？", options: ["SELECT", "INSERT", "UPDATE", "DELETE"], answer: 0 },
+                    { type: "single", question: "SQL中用于插入数据的语句是？", options: ["SELECT", "INSERT", "UPDATE", "CREATE"], answer: 1 },
+                    { type: "single", question: "用于连接两个或多个表的SQL关键词是？", options: ["UNION", "JOIN", "MERGE", "CONNECT"], answer: 1 },
+                    { type: "truefalse", question: "主键(primary key)的值可以重复。", answer: false },
+                    { type: "single", question: "SQL中的聚合函数SUM的作用是？", options: ["计数", "求和", "平均值", "最大值"], answer: 1 },
+                    { type: "single", question: "第一范式(1NF)要求数据表的每个字段都是？", options: ["可计算的", "不可分割的", "可空的", "唯一的"], answer: 1 },
+                    { type: "truefalse", question: "MySQL是一种开源的关系型数据库管理系统。", answer: true },
+                    { type: "single", question: "SQL中用于删除数据的语句是？", options: ["REMOVE", "DROP", "DELETE", "CLEAR"], answer: 2 },
+                    { type: "single", question: "ER图主要用于描述什么？", options: ["数据可视化", "数据流程", "数据库概念设计", "网络架构"], answer: 2 },
+                    { type: "truefalse", question: "SQL的UPDATE语句用于修改表中已存在的数据。", answer: true },
+                    { type: "single", question: "SQL中用于修改表结构的语句是？", options: ["ALTER", "MODIFY", "CHANGE", "UPDATE"], answer: 0 },
+                    { type: "truefalse", question: "外键用于建立表之间的关联关系。", answer: true },
+                    { type: "single", question: "GROUP BY子句用于什么？", options: ["排序", "过滤", "分组聚合", "连接表"], answer: 2 },
+                    { type: "single", question: "SQL中，WHERE子句和HAVING子句的区别是？", options: ["没有区别", "WHERE在分组前过滤，HAVING在分组后过滤", "HAVING在分组前过滤", "WHERE用于连接", "HAVING用于排序"], answer: 1 },
+                    { type: "truefalse", question: "索引可以提高查询速度，但会降低更新速度。", answer: true },
+                    { type: "single", question: "DROP TABLE和DELETE FROM的区别是？", options: ["没有区别", "DROP删除表，DELETE删除数据", "DELETE删除表，DROP删除数据", "两者都删除表结构"], answer: 1 },
+                    { type: "single", question: "SQLite是一种？", options: ["服务器数据库", "嵌入式数据库", "分布式数据库", "云数据库"], answer: 1 },
+                    { type: "truefalse", question: "NULL表示字符串\"NULL\"。", answer: false },
+                    { type: "single", question: "事务的ACID特性不包括？", options: ["原子性", "一致性", "隔离性", "可用性"], answer: 3 },
+                    { type: "truefalse", question: "LIKE运算符用于模糊匹配字符串。", answer: true }
+                ]
+            },
+            finance: {
+                title: "企业财务数据分析 - 课程考试",
+                questionPool: [
+                    { type: "single", question: "财务报表不包括以下哪一项？", options: ["资产负债表", "利润表", "员工名册", "现金流量表"], answer: 2 },
+                    { type: "single", question: "反映企业短期偿债能力的指标是？", options: ["资产负债率", "流动比率", "净资产收益率", "毛利率"], answer: 1 },
+                    { type: "single", question: "净利润与营业收入的比率称为？", options: ["毛利率", "净利率", "ROE", "ROA"], answer: 1 },
+                    { type: "truefalse", question: "流动比率越高，说明企业短期偿债能力越强。", answer: true },
+                    { type: "single", question: "资产负债率是负债总额除以？", options: ["流动资产", "资产总额", "所有者权益", "流动负债"], answer: 1 },
+                    { type: "single", question: "ROE代表的是什么指标？", options: ["资产回报率", "净资产收益率", "销售利润率", "流动比率"], answer: 1 },
+                    { type: "truefalse", question: "财务风险分析主要是评估企业偿还到期债务的能力。", answer: true },
+                    { type: "single", question: "杜邦分析法的核心指标是？", options: ["净利润", "净资产收益率", "营业收入", "总资产"], answer: 1 },
+                    { type: "single", question: "现金流量表反映企业一定时期的？", options: ["经营成果", "财务状况", "现金流入流出", "所有者权益变动"], answer: 2 },
+                    { type: "truefalse", question: "毛利率是营业收入减去营业成本后的比率。", answer: false },
+                    { type: "single", question: "速动比率公式中，分子不包括？", options: ["货币资金", "应收账款", "存货", "短期投资"], answer: 2 },
+                    { type: "truefalse", question: "净资产收益率越高，说明企业盈利能力越强。", answer: true },
+                    { type: "single", question: "资产负债率越高，企业的财务风险？", options: ["越小", "越大", "不变", "先增后减"], answer: 1 },
+                    { type: "single", question: "利息保障倍数用于衡量企业的什么能力？", options: ["短期偿债", "长期偿债", "盈利能力", "运营能力"], answer: 1 },
+                    { type: "truefalse", question: "应收账款周转率越高，说明资金回收越快。", answer: true },
+                    { type: "single", question: "存货周转率用于衡量企业的？", options: ["偿债能力", "盈利能力", "运营能力", "发展能力"], answer: 2 },
+                    { type: "truefalse", question: "现金流量表分为经营活动、投资活动和筹资活动三类。", answer: true },
+                    { type: "single", question: "以下哪个指标不是盈利能力指标？", options: ["销售毛利率", "资产周转率", "营业利润率", "净资产收益率"], answer: 1 },
+                    { type: "single", question: "财务杠杆比率用于衡量？", options: ["短期偿债", "长期偿债", "盈利", "运营"], answer: 1 },
+                    { type: "truefalse", question: "市盈率越高，说明股票投资价值越高。", answer: false }
+                ]
+            },
+            statistics: {
+                title: "应用统计实务 - 课程考试",
+                questionPool: [
+                    { type: "single", question: "描述数据集中趋势的指标不包括？", options: ["均值", "中位数", "众数", "标准差"], answer: 3 },
+                    { type: "single", question: "正态分布的均值、中位数和众数的关系是？", options: ["均值>中位数>众数", "均值<中位数<众数", "三者相等", "无法确定"], answer: 2 },
+                    { type: "truefalse", question: "参数估计是用样本统计量去估计总体参数。", answer: true },
+                    { type: "single", question: "假设检验中，显著性水平α通常设为？", options: ["0.01", "0.05", "0.1", "0.5"], answer: 1 },
+                    { type: "single", question: "相关与回归分析用于研究变量之间的？", options: ["因果关系", "伴随关系", "数量关系", "对立关系"], answer: 2 },
+                    { type: "single", question: "方差分析(ANOVA)用于比较几组数据的均值差异？", options: ["两组", "三组或以上", "所有数据", "配对数据"], answer: 1 },
+                    { type: "truefalse", question: "在回归分析中，R²值越接近1说明拟合效果越好。", answer: true },
+                    { type: "single", question: "二项分布适用于什么类型的实验？", options: ["每次结果有无限种可能", "每次结果只有两种可能，n次独立重复", "连续值测量", "时间序列分析"], answer: 1 },
+                    { type: "single", question: "置信区间表示的是参数的？", options: ["精确值", "可能范围", "最大值", "最小值"], answer: 1 },
+                    { type: "truefalse", question: "样本量越大，样本均值越接近总体均值。", answer: true },
+                    { type: "single", question: "标准差和方差的关系是？", options: ["标准差是方差的平方", "方差是标准差的平方", "两者相等", "没有关系"], answer: 1 },
+                    { type: "truefalse", question: "正态分布是一种连续型分布。", answer: true },
+                    { type: "single", question: "假设检验中，第二类错误是指？", options: ["拒绝真实的原假设", "接受错误的原假设", "错误地使用参数", "样本量过小"], answer: 1 },
+                    { type: "single", question: "卡方检验主要用于检验？", options: ["均值差异", "比例差异", "相关性", "正态性"], answer: 1 },
+                    { type: "truefalse", question: "t分布比正态分布的尾部更厚。", answer: true },
+                    { type: "single", question: "点估计和区间估计的关系是？", options: ["前者给出精确值，后者给出范围", "后者给出精确值", "两者等价", "没有关系"], answer: 0 },
+                    { type: "truefalse", question: "回归系数显著不为0，说明变量之间存在因果关系。", answer: false },
+                    { type: "single", question: "以下哪个不是常用的抽样方法？", options: ["简单随机抽样", "分层抽样", "整群抽样", "主观抽样"], answer: 3 },
+                    { type: "single", question: "决定系数R²的取值范围是？", options: ["0到1", "-1到1", "任意实数", "大于0"], answer: 0 },
+                    { type: "truefalse", question: "大数定律表明，样本量足够大时，样本均值趋近于总体均值。", answer: true }
+                ]
+            }
+        };
+
+        let currentExam = null;
+        let currentQuestions = [];
+        let usedQuestionsKey = 'usedQuestions';
+        let courseProgressKey = 'courseProgress';
+
+        function showPage(pageName) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            document.getElementById('page-' + pageName).classList.remove('hidden');
+            window.scrollTo(0, 0);
+
+            if (pageName === 'courses') {
+                renderCourseList();
+            } else if (pageName === 'overview') {
+                updateOverviewStats();
+                updateOverviewProgressList();
+            }
+        }
+
+        function renderCourseList() {
+            const container = document.getElementById('courseListContainer');
+            const progress = JSON.parse(localStorage.getItem(courseProgressKey) || '{}');
+            let html = '';
+
+            Object.keys(courseData).forEach(courseId => {
+                const course = courseData[courseId];
+                const courseProgress = progress[courseId];
+                let status = '待学习';
+                let statusClass = 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300';
+
+                if (courseProgress) {
+                    const score = courseProgress.bestScore;
+                    if (score >= 90) {
+                        status = '优秀';
+                        statusClass = 'bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-400';
+                    } else if (score >= 80) {
+                        status = '良好';
+                        statusClass = 'bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-400';
+                    } else if (score >= 70) {
+                        status = '中等';
+                        statusClass = 'bg-yellow-100 dark:bg-yellow-900 text-yellow-600 dark:text-yellow-400';
+                    } else if (score >= 60) {
+                        status = '及格';
+                        statusClass = 'bg-orange-100 dark:bg-orange-900 text-orange-600 dark:text-orange-400';
+                    } else {
+                        status = '学习中';
+                        statusClass = 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300';
+                    }
+                }
+
+                html += `
+                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 card-hover transition-colors duration-300">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold text-primary">${course.name}</h3>
+                            <span class="${course.tagClass} px-3 py-1 rounded-full text-sm font-medium">${course.tag}</span>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4 line-clamp-3">${course.intro}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="${statusClass} px-3 py-1 rounded-full text-sm">${status}</span>
+                            <button onclick="showCourseDetail('${courseId}')" class="bg-gradient-to-r from-primary to-secondary text-white px-4 py-2 rounded-lg hover:opacity-90 transition-opacity flex items-center text-sm">
+                                <i class="fa fa-arrow-right mr-1"></i> 进入课程
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function showCourseDetail(courseId) {
+            const course = courseData[courseId];
+            const progress = JSON.parse(localStorage.getItem(courseProgressKey) || '{}');
+            const courseProgress = progress[courseId];
+            let status = '待学习';
+            let statusClass = 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300';
+
+            if (courseProgress) {
+                const score = courseProgress.bestScore;
+                if (score >= 90) {
+                    status = '优秀';
+                    statusClass = 'bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-400';
+                } else if (score >= 80) {
+                    status = '良好';
+                    statusClass = 'bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-400';
+                } else if (score >= 70) {
+                    status = '中等';
+                    statusClass = 'bg-yellow-100 dark:bg-yellow-900 text-yellow-600 dark:text-yellow-400';
+                } else if (score >= 60) {
+                    status = '及格';
+                    statusClass = 'bg-orange-100 dark:bg-orange-900 text-orange-600 dark:text-orange-400';
+                } else {
+                    status = '学习中';
+                    statusClass = 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300';
+                }
+            }
+
+            let html = `
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 transition-colors duration-300">
+                    <div class="flex justify-between items-center mb-6">
+                        <div class="flex items-center space-x-4">
+                            <h2 class="text-2xl font-bold text-dark dark:text-white">${course.name}</h2>
+                            <span class="${course.tagClass} px-3 py-1 rounded-full text-sm font-medium">${course.tag}</span>
+                            <span class="${statusClass} px-3 py-1 rounded-full text-sm">${status}</span>
+                        </div>
+                        ${courseProgress ? '<span class="text-sm text-gray-500 dark:text-gray-400">最高分：' + courseProgress.bestScore + '分</span>' : ''}
+                    </div>
+
+                    <div class="mb-6">
+                        <h4 class="text-lg font-semibold text-dark dark:text-white mb-3 flex items-center">
+                            <i class="fa fa-bullseye mr-2 text-secondary"></i> 学习目标
+                        </h4>
+                        <ul class="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-1 pl-4">
+                            ${course.goal.map(g => `<li>${g}</li>`).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="mb-6">
+                        <h4 class="text-lg font-semibold text-dark dark:text-white mb-3 flex items-center">
+                            <i class="fa fa-info-circle mr-2 text-secondary"></i> 课程介绍
+                        </h4>
+                        <p class="text-gray-700 dark:text-gray-300 pl-4">${course.intro}</p>
+                    </div>
+
+                    <div class="mb-6">
+                        <h4 class="text-lg font-semibold text-dark dark:text-white mb-3 flex items-center">
+                            <i class="fa fa-list mr-2 text-secondary"></i> 课程大纲
+                        </h4>
+                        <ul class="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-1 pl-4">
+                            ${course.outline.map(o => `<li>${o}</li>`).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="mb-6">
+                        <h4 class="text-lg font-semibold text-dark dark:text-white mb-3 flex items-center">
+                            <i class="fa fa-bookmark mr-2 text-secondary"></i> 课程资源
+                        </h4>
+                        <div class="pl-4">
+                            <div class="mb-4">
+                                <h5 class="text-md font-medium text-primary mb-2"><i class="fa fa-lightbulb-o mr-1"></i> 学习方法</h5>
+                                <ul class="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-1 pl-4">
+                                    ${course.methods.map(m => `<li>${m}</li>`).join('')}
+                                </ul>
+                            </div>
+                            <div>
+                                <h5 class="text-md font-medium text-accent mb-2"><i class="fa fa-link mr-1"></i> 参考资料</h5>
+                                <ul class="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-1 pl-4">
+                                    ${course.resources.map(r => r.url ? `<li><a href="${r.url}" class="text-primary hover:underline" target="_blank">${r.text}</a></li>` : `<li>${r.text}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-gray-200 dark:border-gray-700 flex justify-center">
+                        <button onclick="openExam('${courseId}')" class="bg-gradient-to-r from-primary to-secondary text-white px-8 py-3 rounded-lg hover:opacity-90 transition-opacity flex items-center text-lg">
+                            <i class="fa fa-edit mr-2"></i> 开始考试
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('courseDetailContent').innerHTML = html;
+            showPage('course-detail');
+        }
+
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function getQuestionsForExam(courseId) {
+            const courseExam = examData[courseId];
+            const pool = courseExam.questionPool;
+            const usedQuestions = JSON.parse(localStorage.getItem(usedQuestionsKey) || '{}');
+            const usedIds = usedQuestions[courseId] || [];
+
+            const availableQuestions = pool.filter((q, idx) => !usedIds.includes(idx));
+
+            if (availableQuestions.length < 10) {
+                usedQuestions[courseId] = [];
+                localStorage.setItem(usedQuestionsKey, JSON.stringify(usedQuestions));
+                return shuffleArray(pool).slice(0, 10);
+            }
+
+            const selected = shuffleArray(availableQuestions).slice(0, 10);
+            const selectedIndices = selected.map(q => pool.indexOf(q));
+            usedQuestions[courseId] = selectedIndices;
+            localStorage.setItem(usedQuestionsKey, JSON.stringify(usedQuestions));
+
+            return selected;
+        }
+
+        function updateCourseProgress(courseId, score) {
+            const progress = JSON.parse(localStorage.getItem(courseProgressKey) || '{}');
+
+            if (!progress[courseId] || progress[courseId].bestScore < score) {
+                progress[courseId] = { bestScore: score, lastExam: new Date().toISOString() };
+                localStorage.setItem(courseProgressKey, JSON.stringify(progress));
+            }
+
+            updateOverviewStats();
+        }
+
+        function updateOverviewStats() {
+            const progress = JSON.parse(localStorage.getItem(courseProgressKey) || '{}');
+
+            let completed = 0;
+            let inProgress = 0;
+            let pendingExam = 0;
+
+            Object.keys(examData).forEach(courseId => {
+                if (progress[courseId] && progress[courseId].bestScore >= 60) {
+                    completed++;
+                } else if (progress[courseId]) {
+                    inProgress++;
+                } else {
+                    pendingExam++;
+                }
+            });
+
+            document.getElementById('completedCount').textContent = completed;
+            document.getElementById('inProgressCount').textContent = inProgress;
+            document.getElementById('pendingExamCount').textContent = pendingExam;
+        }
+
+        function updateOverviewProgressList() {
+            const progress = JSON.parse(localStorage.getItem(courseProgressKey) || '{}');
+            const container = document.getElementById('courseProgressList');
+            let html = '';
+
+            Object.keys(courseData).forEach(courseId => {
+                const course = courseData[courseId];
+                const courseProgress = progress[courseId];
+                let status = '待学习';
+                let statusClass = 'text-gray-500';
+                let percent = 0;
+
+                if (courseProgress) {
+                    const score = courseProgress.bestScore;
+                    if (score >= 90) {
+                        status = '优秀';
+                        statusClass = 'text-green-500';
+                        percent = 100;
+                    } else if (score >= 80) {
+                        status = '良好';
+                        statusClass = 'text-blue-500';
+                        percent = 80;
+                    } else if (score >= 70) {
+                        status = '中等';
+                        statusClass = 'text-yellow-500';
+                        percent = 70;
+                    } else if (score >= 60) {
+                        status = '及格';
+                        statusClass = 'text-orange-500';
+                        percent = 60;
+                    } else {
+                        status = '学习中';
+                        statusClass = 'text-gray-500';
+                        percent = 40;
+                    }
+                }
+
+                html += `
+                    <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg cursor-pointer" onclick="showCourseDetail('${courseId}')">
+                        <div class="flex items-center space-x-3">
+                            <span class="font-medium text-dark dark:text-white">${course.name}</span>
+                            <span class="${statusClass} text-sm">${status}</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-24 h-2 bg-gray-200 dark:bg-gray-600 rounded-full">
+                                <div class="h-full bg-primary rounded-full" style="width: ${percent}%"></div>
+                            </div>
+                            <span class="text-sm text-gray-500 dark:text-gray-400">${percent}%</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function openExam(courseId) {
+            currentExam = courseId;
+            currentQuestions = getQuestionsForExam(courseId);
+            const exam = examData[courseId];
+            document.getElementById('examTitle').innerHTML = '<i class="fa fa-edit mr-2"></i>' + exam.title;
+
+            let html = '';
+            currentQuestions.forEach((q, index) => {
+                html += '<div class="mb-6 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">';
+                html += '<p class="font-medium text-dark dark:text-white mb-3">' + (index + 1) + '. ' + q.question + '</p>';
+
+                if (q.type === 'single') {
+                    q.options.forEach((opt, optIndex) => {
+                        html += '<label class="flex items-center mb-2 cursor-pointer dark:text-gray-300">';
+                        html += '<input type="radio" name="q' + index + '" value="' + optIndex + '" class="mr-2">';
+                        html += '<span>' + opt + '</span>';
+                        html += '</label>';
+                    });
+                } else if (q.type === 'truefalse') {
+                    html += '<label class="flex items-center mb-2 cursor-pointer dark:text-gray-300">';
+                    html += '<input type="radio" name="q' + index + '" value="true" class="mr-2">';
+                    html += '<span>正确</span>';
+                    html += '</label>';
+                    html += '<label class="flex items-center cursor-pointer dark:text-gray-300">';
+                    html += '<input type="radio" name="q' + index + '" value="false" class="mr-2">';
+                    html += '<span>错误</span>';
+                    html += '</label>';
+                }
+                html += '</div>';
+            });
+
+            document.getElementById('examContent').innerHTML = html;
+            document.getElementById('examFooter').classList.remove('hidden');
+            document.getElementById('examModal').classList.remove('hidden');
+        }
+
+        function closeExam() {
+            document.getElementById('examModal').classList.add('hidden');
+            currentExam = null;
+            currentQuestions = [];
+        }
+
+        function submitExam() {
+            if (!currentExam) return;
+
+            let score = 0;
+            let total = currentQuestions.length;
+            let correctCount = 0;
+            let wrongList = [];
+
+            currentQuestions.forEach((q, index) => {
+                const selected = document.querySelector('input[name="q' + index + '"]:checked');
+                let userAnswer;
+
+                if (q.type === 'single') {
+                    userAnswer = selected ? parseInt(selected.value) : null;
+                    if (userAnswer === q.answer) {
+                        score += 10;
+                        correctCount++;
+                    } else {
+                        wrongList.push(index + 1);
+                    }
+                } else if (q.type === 'truefalse') {
+                    userAnswer = selected ? selected.value === 'true' : null;
+                    if (userAnswer === q.answer) {
+                        score += 10;
+                        correctCount++;
+                    } else {
+                        wrongList.push(index + 1);
+                    }
+                }
+            });
+
+            updateCourseProgress(currentExam, score);
+
+            let grade = '';
+            let gradeColor = '';
+            let gradeClass = '';
+
+            if (score >= 90) {
+                grade = '优秀';
+                gradeColor = 'text-green-600';
+                gradeClass = 'bg-green-100';
+            } else if (score >= 80) {
+                grade = '良好';
+                gradeColor = 'text-blue-600';
+                gradeClass = 'bg-blue-100';
+            } else if (score >= 70) {
+                grade = '中等';
+                gradeColor = 'text-yellow-600';
+                gradeClass = 'bg-yellow-100';
+            } else if (score >= 60) {
+                grade = '及格';
+                gradeColor = 'text-orange-600';
+                gradeClass = 'bg-orange-100';
+            } else {
+                grade = '不及格';
+                gradeColor = 'text-red-600';
+                gradeClass = 'bg-red-100';
+            }
+
+            let resultHtml = `
+                <div class="text-center py-8">
+                    <div class="mb-6">
+                        <div class="inline-flex items-center justify-center w-32 h-32 rounded-full ${gradeClass} mb-4">
+                            <span class="text-4xl font-bold ${gradeColor}">${score}分</span>
+                        </div>
+                        <p class="text-2xl font-bold ${gradeColor}">${grade}</p>
+                        <p class="text-gray-600 dark:text-gray-400 mt-2">正确 ${correctCount}/${total} 题</p>
+                    </div>
+                    <div class="text-left bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                        <h4 class="font-bold text-dark dark:text-white mb-2">答题情况：</h4>
+                        <p class="text-gray-700 dark:text-gray-300">答错题号：${wrongList.length > 0 ? wrongList.join(', ') : '无'}</p>
+                    </div>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">下次考试将更新题目</p>
+                    <button onclick="closeExam()" class="mt-4 bg-gradient-to-r from-primary to-secondary text-white px-8 py-2 rounded-lg hover:opacity-90">
+                        返回课程
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('examTitle').innerHTML = '<i class="fa fa-check-circle mr-2"></i>考试结果';
+            document.getElementById('examContent').innerHTML = resultHtml;
+            document.getElementById('examFooter').classList.add('hidden');
+        }
+
+        document.getElementById('examModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeExam();
+            }
+        });
+
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const html = document.documentElement;
+
+        if (localStorage.getItem('darkMode') === 'true') {
+            html.classList.add('dark');
+        }
+
+        darkModeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            localStorage.setItem('darkMode', html.classList.contains('dark'));
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('home');
+        });
+    </script>
+</body>
+</html>
